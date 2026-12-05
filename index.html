@@ -116,7 +116,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-vis
 .mode-card h3{margin:0;font-size:15px;}
 .set-grid{display:flex;flex-wrap:wrap;gap:6px;}
 .mode-card p{margin:0;font-size:12.5px;color:var(--ink-soft);}
-.history{display:flex;flex-direction:column;gap:6px;margin-top:6px;}
+.history{display:flex;flex-direction:column;gap:6px;margin-top:6px;max-height:420px;overflow-y:auto;}
+.history-box{margin-top:10px;}
+.history-box summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--ink-soft);}
+.history-note{font-size:12px;color:var(--ink);}
+.set-btn{display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1.25;}
+.set-btn small{font-size:11px;font-weight:400;color:var(--ink-soft);}
+.set-btn.set-done{border-color:var(--good);}
+.set-btn.set-done small{color:var(--good);}
+.set-btn.set-part{border-color:var(--gold, #c9a227);}
 .history-row{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-soft);border-bottom:1px dashed var(--line);padding:6px 0;}
 .history-row b{color:var(--ink);}
 
@@ -1053,7 +1061,7 @@ const CURRICULUM = {
   }}
 };
 const PASS_PCT = 0.8;
-const ATTEMPT_CAP = 20;
+const ATTEMPT_CAP = 80;
 const ACTIVITY_SUBJECTS = ["Math","Reading","Music","Golf","Vocabulary","Chinese","Chore","Other"];
 const SHEET_PROGRESS_SEED = {"la-vocab-0":{"status":"mastered","bestPct":1,"attempts":[{"mode":"practice","correct":4,"total":4,"pct":1,"durationSec":60,"ts":1790164800000},{"mode":"assessment","correct":6,"total":6,"pct":1,"durationSec":180,"ts":1790164800000}]},"la-vocab-1":{"status":"mastered","bestPct":1,"attempts":[{"mode":"practice","correct":3,"total":4,"pct":0.75,"durationSec":60,"ts":1790164800000},{"mode":"practice","correct":4,"total":4,"pct":1,"durationSec":60,"ts":1790164800000},{"mode":"assessment","correct":6,"total":6,"pct":1,"durationSec":60,"ts":1790164800000}]},"la-reading-0":{"status":"mastered","bestPct":1,"attempts":[{"mode":"practice","correct":4,"total":4,"pct":1,"durationSec":60,"ts":1790164800000},{"mode":"assessment","correct":6,"total":6,"pct":1,"durationSec":60,"ts":1790164800000}]},"la-writing-0":{"status":"mastered","bestPct":1,"attempts":[{"mode":"practice","correct":4,"total":4,"pct":1,"durationSec":60,"ts":1790164800000},{"mode":"assessment","correct":5,"total":6,"pct":0.8333333333333334,"durationSec":60,"ts":1790164800000},{"mode":"assessment","correct":6,"total":6,"pct":1,"durationSec":60,"ts":1790164800000}]},"la-vocab-2":{"status":"mastered","bestPct":1,"attempts":[{"mode":"practice","correct":3,"total":4,"pct":0.75,"durationSec":60,"ts":1790164800000},{"mode":"assessment","correct":6,"total":6,"pct":1,"durationSec":60,"ts":1790164800000}]},"la-vocab-3":{"status":"mastered","bestPct":1,"attempts":[{"mode":"practice","correct":4,"total":4,"pct":1,"durationSec":60,"ts":1790164800000},{"mode":"assessment","correct":6,"total":6,"pct":1,"durationSec":60,"ts":1790164800000}]},"la-vocab-4":{"status":"mastered","bestPct":1,"attempts":[{"mode":"practice","correct":9,"total":9,"pct":1,"durationSec":60,"ts":1790164800000},{"mode":"assessment","correct":13,"total":13,"pct":1,"durationSec":120,"ts":1790164800000},{"mode":"practice","correct":9,"total":9,"pct":1,"durationSec":180,"ts":1790510400000}]},"la-reading-1":{"status":"mastered","bestPct":1,"attempts":[{"mode":"practice","correct":4,"total":4,"pct":1,"durationSec":60,"ts":1790164800000},{"mode":"assessment","correct":6,"total":6,"pct":1,"durationSec":120,"ts":1790164800000}]},"math-geometry-0":{"status":"mastered","bestPct":0.8333333333333334,"attempts":[{"mode":"practice","correct":4,"total":4,"pct":1,"durationSec":60,"ts":1790164800000},{"mode":"assessment","correct":5,"total":6,"pct":0.8333333333333334,"durationSec":120,"ts":1790164800000}]},"math-geometry-1":{"status":"mastered","bestPct":1,"attempts":[{"mode":"practice","correct":4,"total":4,"pct":1,"durationSec":60,"ts":1790164800000},{"mode":"assessment","correct":5,"total":6,"pct":0.8333333333333334,"durationSec":240,"ts":1790164800000},{"mode":"assessment","correct":6,"total":6,"pct":1,"durationSec":60,"ts":1790164800000}]},"math-geometry-2":{"status":"mastered","bestPct":1,"attempts":[{"mode":"practice","correct":3,"total":4,"pct":0.75,"durationSec":180,"ts":1790424000000},{"mode":"assessment","correct":6,"total":6,"pct":1,"durationSec":120,"ts":1790424000000}]},"math-geometry-3":{"status":"mastered","bestPct":1,"attempts":[{"mode":"practice","correct":4,"total":4,"pct":1,"durationSec":60,"ts":1790424000000},{"mode":"assessment","correct":5,"total":6,"pct":0.8333333333333334,"durationSec":360,"ts":1790424000000},{"mode":"assessment","correct":6,"total":6,"pct":1,"durationSec":240,"ts":1790424000000}]},"math-algebra2-0":{"status":"mastered","bestPct":1,"attempts":[{"mode":"practice","correct":4,"total":4,"pct":1,"durationSec":180,"ts":1790424000000},{"mode":"assessment","correct":5,"total":6,"pct":0.8333333333333334,"durationSec":120,"ts":1790424000000},{"mode":"assessment","correct":5,"total":6,"pct":0.8333333333333334,"durationSec":300,"ts":1790424000000},{"mode":"assessment","correct":6,"total":6,"pct":1,"durationSec":120,"ts":1790424000000}]},"math-algebra2-1":{"status":"mastered","bestPct":1,"attempts":[{"mode":"practice","correct":3,"total":4,"pct":0.75,"durationSec":120,"ts":1790424000000},{"mode":"assessment","correct":6,"total":6,"pct":1,"durationSec":540,"ts":1790424000000}]},"math-algebra2-2":{"status":"mastered","bestPct":1,"attempts":[{"mode":"practice","correct":4,"total":4,"pct":1,"durationSec":240,"ts":1790424000000},{"mode":"practice","correct":4,"total":4,"pct":1,"durationSec":60,"ts":1790424000000},{"mode":"assessment","correct":6,"total":6,"pct":1,"durationSec":240,"ts":1790424000000}]},"math-algebra2-3":{"status":"mastered","bestPct":1,"attempts":[{"mode":"practice","correct":3,"total":4,"pct":0.75,"durationSec":60,"ts":1790424000000},{"mode":"assessment","correct":6,"total":6,"pct":1,"durationSec":300,"ts":1790424000000}]},"math-amc8-0":{"status":"mastered","bestPct":1,"attempts":[{"mode":"practice","correct":5,"total":5,"pct":1,"durationSec":60,"ts":1790424000000},{"mode":"assessment","correct":5,"total":5,"pct":1,"durationSec":60,"ts":1790424000000}]},"math-amc8-1":{"status":"mastered","bestPct":1,"attempts":[{"mode":"practice","correct":5,"total":5,"pct":1,"durationSec":60,"ts":1790424000000},{"mode":"practice","correct":5,"total":5,"pct":1,"durationSec":660,"ts":1790424000000},{"mode":"assessment","correct":5,"total":5,"pct":1,"durationSec":60,"ts":1790424000000}]},"math-amc8-2":{"status":"mastered","bestPct":1,"attempts":[{"mode":"practice","correct":4,"total":5,"pct":0.8,"durationSec":300,"ts":1790424000000},{"mode":"practice","correct":5,"total":5,"pct":1,"durationSec":60,"ts":1790424000000},{"mode":"assessment","correct":5,"total":5,"pct":1,"durationSec":60,"ts":1790424000000}]},"math-amc8-3":{"status":"mastered","bestPct":1,"attempts":[{"mode":"practice","correct":5,"total":5,"pct":1,"durationSec":60,"ts":1790424000000},{"mode":"assessment","correct":5,"total":5,"pct":1,"durationSec":300,"ts":1790424000000}]},"math-amc8-4":{"status":"mastered","bestPct":1,"attempts":[{"mode":"practice","correct":4,"total":5,"pct":0.8,"durationSec":60,"ts":1790424000000},{"mode":"assessment","correct":5,"total":5,"pct":1,"durationSec":120,"ts":1790424000000}]},"math-amc8-5":{"status":"mastered","bestPct":1,"attempts":[{"mode":"practice","correct":5,"total":5,"pct":1,"durationSec":60,"ts":1790424000000},{"mode":"assessment","correct":4,"total":5,"pct":0.8,"durationSec":60,"ts":1790424000000},{"mode":"assessment","correct":5,"total":5,"pct":1,"durationSec":60,"ts":1790424000000}]}};
 
@@ -1099,6 +1107,14 @@ function mergeSheetSeed(){
     if(s.status==="mastered" && cur.status!=="mastered"){ cur.status = "mastered"; changed = true; }
     if((s.bestPct||0) > (cur.bestPct||0)){ cur.bestPct = s.bestPct; changed = true; }
     if((!cur.attempts || !cur.attempts.length) && s.attempts && s.attempts.length){ cur.attempts = JSON.parse(JSON.stringify(s.attempts)); changed = true; }
+    else if(cur.attempts && s.attempts){
+      const used = {}, day = function(ts){ return new Date(ts).toDateString(); };
+      cur.attempts.forEach(function(a){
+        if(a.note !== undefined) return;
+        const j = s.attempts.findIndex(function(b, i){ return !used[i] && b.note && b.mode===a.mode && b.correct===a.correct && b.total===a.total && day(b.ts)===day(a.ts); });
+        if(j >= 0){ used[j] = true; a.note = s.attempts[j].note; changed = true; }
+      });
+    }
   });
   if(changed) saveLocal();
 }
@@ -1407,6 +1423,16 @@ function practiceSets(topic){
   for(let s=0; s<n; s+=topic.setSize) out.push({from:s, to:Math.min(n, s+topic.setSize)});
   return out;
 }
+function setResults(prog){
+  const out = {};
+  (prog.attempts||[]).forEach(function(a){
+    const m = /^Set (\d+) \(/.exec(a.note||"");
+    if(!m) return;
+    const mm = /Missed: (.*)$/.exec(a.note);
+    out[+m[1]] = {correct:a.correct, total:a.total, missed:mm?mm[1]:""};
+  });
+  return out;
+}
 function setLabel(set){ return "Set "+set.no+" (Q"+(set.from+1)+"\u2013"+set.to+")"; }
 function startQuiz(subj,area,idx,mode,opts){
   opts = opts||{};
@@ -1481,7 +1507,7 @@ function finishQuiz(){
   const pct = correct/quiz.questions.length;
   const key = topicKey(state.subj,state.area,state.idx);
   const prog = Object.assign(defaultProgress(), getProgress(key));
-  const attempts = (prog.attempts||[]).concat([{mode:quiz.mode, correct:correct, total:quiz.questions.length, pct:pct, durationSec:durationSec, ts:Date.now()}]).slice(-ATTEMPT_CAP);
+  const attempts = (prog.attempts||[]).concat([{mode:quiz.mode, correct:correct, total:quiz.questions.length, pct:pct, durationSec:durationSec, ts:Date.now(), note:(quiz.subset ? "Retry of missed questions. " : "") + (quiz.set ? setLabel(quiz.set)+". " : "") + (missedNums.length ? "Missed: "+missedNums.join(", ") : "")}]).slice(-ATTEMPT_CAP);
   const newStatus = quiz.mode==="assessment" ? (pct>=PASS_PCT ? "mastered" : (prog.status==="mastered"?"mastered":"available")) : prog.status;
   const bestPct = quiz.mode==="assessment" ? Math.max(prog.bestPct||0, pct) : prog.bestPct;
   const missed = Object.assign({}, prog.missed||{});
@@ -1872,8 +1898,9 @@ function topicPanelHtml(subj,area,idx){
         + '<button class="btn btn-sm btn-primary" data-act="start-quiz" data-subj="'+subj+'" data-area="'+area+'" data-idx="'+idx+'" data-mode="'+m+'" data-missed="1" data-layout="page">Retry only these '+ms.length+'</button></div>';
     });
     const psets = practiceSets(topic);
+    const setDone = setResults(prog);
     const practiceBtns = psets.length
-      ? '<div class="set-grid">'+psets.map(function(s,k){ return '<button class="btn btn-sm" data-act="start-quiz" data-subj="'+subj+'" data-area="'+area+'" data-idx="'+idx+'" data-mode="practice" data-set="'+(k+1)+'">'+setLabel(Object.assign({no:k+1},s))+'</button>'; }).join("")+'</div>'
+      ? '<div class="set-grid">'+psets.map(function(s,k){ const r = setDone[k+1]; return '<button class="btn btn-sm set-btn'+(r?(r.missed?' set-part':' set-done'):'')+'" data-act="start-quiz" data-subj="'+subj+'" data-area="'+area+'" data-idx="'+idx+'" data-mode="practice" data-set="'+(k+1)+'">'+setLabel(Object.assign({no:k+1},s))+(r?'<small>'+(r.missed?'':'\u2713 ')+r.correct+'/'+r.total+(r.missed?' \u00b7 missed '+esc(r.missed):'')+'</small>':'')+'</button>'; }).join("")+'</div>'
       : '<button class="btn" data-act="start-quiz" data-subj="'+subj+'" data-area="'+area+'" data-idx="'+idx+'" data-mode="practice">Start Practice ('+topic.p.length+' Qs)</button>';
     body += '<div class="mode-grid">'
       + '<div class="mode-card"><h3>Practice</h3><p>Untimed, retry anytime. Every question on one page; check your answers at the end.'+(psets.length?' '+topic.p.length+' questions in '+psets.length+' sets.':'')+'</p>'+practiceBtns+' <button class="btn btn-sm btn-ghost" data-act="start-quiz" data-subj="'+subj+'" data-area="'+area+'" data-idx="'+idx+'" data-mode="practice" data-layout="step">One question at a time</button></div>'
@@ -1881,9 +1908,9 @@ function topicPanelHtml(subj,area,idx){
       + '</div>';
     if(prog.bestPct) body += '<p class="pill '+(prog.status==="mastered"?"pill-good":"pill-muted")+'">Best assessment score: '+fmtPct(prog.bestPct)+(prog.status==="mastered"?" — Mastered":"")+'</p>';
     if(prog.attempts && prog.attempts.length){
-      body += '<div class="history">'+prog.attempts.slice(-5).reverse().map(function(a){
-        return '<div class="history-row"><span>'+esc(a.mode)+' · '+fmtDate(a.ts)+'</span><b>'+(a.mode==="writing"?fmtDur(a.durationSec):a.correct+'/'+a.total+' ('+fmtPct(a.pct)+') · '+fmtDur(a.durationSec))+'</b></div>';
-      }).join("")+'</div>';
+      body += '<details class="history-box"'+(prog.attempts.length<=8?' open':'')+'><summary>Attempt history ('+prog.attempts.length+')</summary><div class="history">'+prog.attempts.slice().reverse().map(function(a){
+        return '<div class="history-row"><span>'+esc(a.mode)+' · '+fmtDate(a.ts)+(a.note?'<br><span class="history-note">'+esc(a.note)+'</span>':'')+'</span><b>'+(a.mode==="writing"?fmtDur(a.durationSec):a.correct+'/'+a.total+' ('+fmtPct(a.pct)+') · '+fmtDur(a.durationSec))+'</b></div>';
+      }).join("")+'</div></details>';
     }
   }
   body += '</div>';
