@@ -99,10 +99,22 @@ button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-vis
 .topic-panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow);}
 .topic-panel h2{margin:0 0 6px;font-size:24px;}
 .objective-box{background:var(--surface-2);border-radius:10px;padding:12px 14px;font-size:14px;margin:14px 0 18px;border-left:3px solid var(--accent, var(--ink));}
+.sub-trail{margin:0 0 6px 22px;padding-left:10px;border-left:2px solid var(--line);}
+.node.node-sub{padding:6px 10px;}
+.node.node-sub .dot{width:22px;height:22px;font-size:11px;}
+.node.node-sub .info b{font-size:12.5px;}
+.set-list{display:flex;flex-direction:column;gap:8px;}
+.set-card{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;width:100%;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;}
+.set-card small{color:var(--ink-soft);font-size:12px;}
+.set-card.mastered{border-left-color:var(--good);}
+.set-card:disabled{opacity:.5;cursor:default;}
+.set-card:hover:not(:disabled){background:var(--surface-2);}
+.linkbtn{background:none;border:0;padding:0;font:inherit;font-weight:700;color:inherit;text-decoration:underline;cursor:pointer;}
 .mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;}
 @media (max-width:520px){.mode-grid{grid-template-columns:1fr;}}
 .mode-card{border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;}
 .mode-card h3{margin:0;font-size:15px;}
+.set-grid{display:flex;flex-wrap:wrap;gap:6px;}
 .mode-card p{margin:0;font-size:12.5px;color:var(--ink-soft);}
 .history{display:flex;flex-direction:column;gap:6px;margin-top:6px;}
 .history-row{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-soft);border-bottom:1px dashed var(--line);padding:6px 0;}
@@ -765,7 +777,10 @@ const CURRICULUM = {
         a:[["Expand: (3x + 4)(3x - 4)",["9x² - 24x - 16","9x² + 16","9x² - 16","9x² + 24x - 16"],2],["Expand: (x - 7)(x - 1)",["x² + 7","x² - 8x + 7","x² + 7x - 8","x² - 6x + 7"],1],["Expand: (3x + 7)(3x - 7)",["9x² + 42x - 49","9x² - 49","9x² + 49","9x² - 42x - 49"],1],["Expand: (x - 1)²",["x² + 1","x² + 2x + 1","x² - x + 1","x² - 2x + 1"],3],["Expand: (2x + 1)²",["4x² + 4x + 1","4x² + 2x + 1","4x² - 4x + 1","4x² + 1"],0],["Expand: (x + 3)²",["x² - 6x + 9","x² + 6x + 9","x² + 9","x² + 3x + 9"],1],["Expand: (x + 8)(x - 7)",["x² - 56x + 1","x² - 56","x² + 15x - 56","x² + x - 56"],3],["Expand: (x + 1)(x - 9)",["x² - 9","x² + 10x - 9","x² - 9x - 8","x² - 8x - 9"],3],["Expand: (x + 9)²",["x² + 81","x² + 9x + 81","x² + 18x + 81","x² - 18x + 81"],2],["Expand: (x - 5)(x - 3)",["x² + 15","x² - 2x + 15","x² - 8x + 15","x² + 15x - 8"],2]]},
       { t:"Factoring Polynomials", o:"Factor out the greatest common factor, factor trinomials x² + bx + c and factor a difference of squares.",
         p:[["Factor out the greatest common factor: -6x² + 2x",["2x(-3x + 1)","2x(-3x - 1)","2x(-3x + 2)","x(-6x + 1)"],0],["Factor out the greatest common factor: 30x² + 12x",["6x(5x + 2)","6x(5x - 2)","x(30x + 2)","6x(5x + 12)"],0],["Factor: x² - 3x - 18",["(x - 6)(x - 3)","(x - 6)(x + 3)","(x + 6)(x + 3)","(x + 6)(x - 3)"],1],["Factor: x² - 13x + 36",["(x + 9)(x + 4)","(x - 9)(x + 4)","(x + 9)(x - 4)","(x - 9)(x - 4)"],3],["Factor: x² - 17x + 72",["(x + 8)(x - 9)","(x - 8)(x + 9)","(x - 8)(x - 9)","(x + 8)(x + 9)"],2],["Factor: 9x² - 9",["(3x + 3)²","(3x + 3)(3x - 3)","3x(3x - 3)","(3x - 3)²"],1],["Factor out the greatest common factor: -25x² + 30x",["5x(-5x - 6)","5x(-5x + 30)","5x(-5x + 6)","x(-25x + 6)"],2],["Factor: x² - 12x + 35",["(x - 7)(x + 5)","(x - 7)(x - 5)","(x + 7)(x + 5)","(x + 7)(x - 5)"],1],["Factor out the greatest common factor: -2x² + 16x",["2x(-x + 16)","2x(-x + 8)","x(-2x + 8)","2x(-x - 8)"],1],["Factor: x² + 3x - 18",["(x - 3)(x - 6)","(x + 3)(x - 6)","(x + 3)(x + 6)","(x - 3)(x + 6)"],3],["Factor: x² + 11x + 28",["(x + 7)(x - 4)","(x - 7)(x + 4)","(x - 7)(x - 4)","(x + 7)(x + 4)"],3],["Factor: x² + 3x - 54",["(x - 9)(x - 6)","(x + 9)(x - 6)","(x - 9)(x + 6)","(x + 9)(x + 6)"],1]],
-        a:[["Factor out the greatest common factor: -5x² + 30x",["5x(-x + 6)","5x(-x - 6)","5x(-x + 30)","x(-5x + 6)"],0],["Factor: x² + 7x + 12",["(x + 4)(x - 3)","(x + 4)(x + 3)","(x - 4)(x + 3)","(x - 4)(x - 3)"],1],["Factor: x² + 10x + 9",["(x + 1)(x - 9)","(x - 1)(x - 9)","(x + 1)(x + 9)","(x - 1)(x + 9)"],2],["Factor: x² - 6x + 5",["(x - 5)(x + 1)","(x + 5)(x - 1)","(x + 5)(x + 1)","(x - 5)(x - 1)"],3],["Factor out the greatest common factor: -12x² + 28x",["4x(-3x - 7)","x(-12x + 7)","4x(-3x + 7)","4x(-3x + 28)"],2],["Factor: x² - 14x + 45",["(x + 5)(x - 9)","(x + 5)(x + 9)","(x - 5)(x - 9)","(x - 5)(x + 9)"],2],["Factor: x² + 5x - 14",["(x - 7)(x + 2)","(x + 7)(x - 2)","(x + 7)(x + 2)","(x - 7)(x - 2)"],1],["Factor: 9x² - 1",["(3x - 1)²","3x(3x - 1)","(3x + 1)²","(3x + 1)(3x - 1)"],3],["Factor: 9x² - 4",["(3x - 2)²","(3x + 2)²","3x(3x - 2)","(3x + 2)(3x - 2)"],3],["Factor: x² - 4x - 5",["(x - 5)(x + 1)","(x - 5)(x - 1)","(x + 5)(x + 1)","(x + 5)(x - 1)"],0]]}
+        a:[["Factor out the greatest common factor: -5x² + 30x",["5x(-x + 6)","5x(-x - 6)","5x(-x + 30)","x(-5x + 6)"],0],["Factor: x² + 7x + 12",["(x + 4)(x - 3)","(x + 4)(x + 3)","(x - 4)(x + 3)","(x - 4)(x - 3)"],1],["Factor: x² + 10x + 9",["(x + 1)(x - 9)","(x - 1)(x - 9)","(x + 1)(x + 9)","(x - 1)(x + 9)"],2],["Factor: x² - 6x + 5",["(x - 5)(x + 1)","(x + 5)(x - 1)","(x + 5)(x + 1)","(x - 5)(x - 1)"],3],["Factor out the greatest common factor: -12x² + 28x",["4x(-3x - 7)","x(-12x + 7)","4x(-3x + 7)","4x(-3x + 28)"],2],["Factor: x² - 14x + 45",["(x + 5)(x - 9)","(x + 5)(x + 9)","(x - 5)(x - 9)","(x - 5)(x + 9)"],2],["Factor: x² + 5x - 14",["(x - 7)(x + 2)","(x + 7)(x - 2)","(x + 7)(x + 2)","(x - 7)(x - 2)"],1],["Factor: 9x² - 1",["(3x - 1)²","3x(3x - 1)","(3x + 1)²","(3x + 1)(3x - 1)"],3],["Factor: 9x² - 4",["(3x - 2)²","(3x + 2)²","3x(3x - 2)","(3x + 2)(3x - 2)"],3],["Factor: x² - 4x - 5",["(x - 5)(x + 1)","(x - 5)(x - 1)","(x + 5)(x + 1)","(x + 5)(x - 1)"],0]]},
+      { parent:0, setSize:25, t:"Kumon H11–H20: One-Step, Two-Step & Both-Sides Equations", o:"One full Kumon unit (worksheets H11–H20, 174 equations) on solving one-variable equations, from x + 3 = 5 up to x terms on both sides and fraction coefficients — every problem included, no cherry-picking.",
+        p:[["Solve for x: 3 + x = 5",["x = 2","x = 1","x = 3","x = 4"],0],["Solve for x: 3 - x = 5",["x = -4","x = -1","x = -3","x = -2"],3],["Solve for x: x + 2 = -1",["x = 1","x = -3","x = -3/2","x = -4"],1],["Solve for x: x - 2 = 7",["x = 18","x = 9","x = 9/2","x = 10"],1],["Solve for x: x - 3 = -1",["x = -2","x = 2","x = -4","x = 1"],1],["Solve for x: x + 6 = 3",["x = -4","x = -3","x = -1/3","x = -2"],1],["Solve for x: x + 4 = -2",["x = -3","x = -6","x = -12","x = -2"],1],["Solve for x: x - 6 = 9",["x = 15","x = 16","x = 30","x = 3"],0],["Solve for x: x - 5 = -2",["x = 2","x = 3","x = -3","x = 7"],1],["Solve for x: x - 8 = 8",["x = 0","x = 16","x = 17","x = -16"],1],["Solve for x: 7 = x - 8",["x = 1/15","x = 15/2","x = 16","x = 15"],3],["Solve for x: 5 = 8 + x",["x = -3/2","x = 13","x = 3","x = -3"],3],["Solve for x: x - 1.5 = -1.5",["x = 3","x = -3","x = -1","x = 0"],3],["Solve for x: x + 2 = 0",["x = -2","x = -1","x = 2","x = -1/2"],0],["Solve for x: x + 4.6 = 3.1",["x = -1.5","x = -2.5","x = 7.7","x = -7.7"],0],["Solve for x: x - 5.6 = 4",["x = 9.6","x = 10.6","x = 4.8","x = 1.6"],0],["Solve for x: x + 16 = 0",["x = -15","x = -1/16","x = -16","x = -17"],2],["Solve for x: x - 1.2 = -1.2",["x = 0","x = 2.4","x = -1","x = -2.4"],0],["Solve for x: 3 + x = 0",["x = -2","x = -1/3","x = -4","x = -3"],3],["Solve for x: 2x - 14 = 0",["x = 6","x = -7","x = 1/7","x = 7"],3],["Solve for x: 3x + 5 = 0",["x = 5/3","x = -5/3","x = -8/3","x = -10/3"],1],["Solve for x: x × (1/3) = 2",["x = 7","x = 5","x = 6","x = 1/6"],2],["Solve for x: (3/8) × x = 9/40",["x = 3/5","x = -2/5","x = -3/5","x = 8/5"],0],["Solve for x: 3x = -2",["x = -1/3","x = -5/3","x = 2/3","x = -2/3"],3],["Solve for x: 6x = 3",["x = 2","x = -1/2","x = 1/4","x = 1/2"],3],["Solve for x: 4x = 0",["x = 1","x = 0","x = 2","x = -1"],1],["Solve for x: 3x = 5",["x = 5/3","x = 3/5","x = 2/3","x = -5/3"],0],["Solve for x: -2x = 1/5",["x = 9/10","x = -1/10","x = -11/10","x = -10"],1],["Solve for x: 3x = 4",["x = 7/3","x = 3/4","x = 4/3","x = -4/3"],2],["Solve for x: 4x = 3",["x = -3/4","x = 3/4","x = -1/4","x = 3/2"],1],["Solve for x: 3x = 0",["x = 2","x = 1","x = 0","x = -1"],2],["Solve for x: x/4 = 3",["x = 12","x = 11","x = -12","x = 24"],0],["Solve for x: x/2 = -4",["x = -8","x = -1/8","x = -16","x = 8"],0],["Solve for x: -x/5 = 1",["x = -5/2","x = -5","x = -1/5","x = 5"],1],["Solve for x: (1/3)x = -3",["x = -18","x = -9","x = -9/2","x = 9"],1],["Solve for x: -x/4 = -8",["x = 33","x = 1/32","x = 64","x = 32"],3],["Solve for x: (1/2)x = 3",["x = -6","x = 3","x = 12","x = 6"],3],["Solve for x: 5x = 0",["x = 2","x = 1","x = 0","x = -1"],2],["Solve for x: -(1/2)x = 5",["x = 10","x = -10","x = -1/10","x = -5"],1],["Solve for x: 14x - 2 = 0",["x = 8/7","x = -1/7","x = 1/14","x = 1/7"],3],["Solve for x: -3x = 0",["x = 1","x = -1","x = 2","x = 0"],3],["Solve for x: 12x = 8",["x = 3/2","x = -1/3","x = 2/3","x = -2/3"],2],["Solve for x: 8x = 12",["x = 2/3","x = 3/2","x = 3","x = -3/2"],1],["Solve for x: -(2/3)x = 6",["x = -8","x = -9","x = 9","x = -9/2"],1],["Solve for x: -(3/4)x = 2",["x = -5/3","x = 8/3","x = -8/3","x = -16/3"],2],["Solve for x: 4x + 6 = -6",["x = -6","x = -4","x = 0","x = -3"],3],["Solve for x: 3x - 4 = -10",["x = -3","x = -1","x = -1/2","x = -2"],3],["Solve for x: (1/2)x = 2/3",["x = -4/3","x = 8/3","x = 4/3","x = 7/3"],2],["Solve for x: -(1/2)x = -2/3",["x = 7/3","x = 2/3","x = 4/3","x = -4/3"],2],["Solve for x: (2/3)x = -1/2",["x = -3/4","x = -3/2","x = 1/4","x = 3/4"],0],["Solve for x: 2x + 3 = 9",["x = 2","x = 3/2","x = 6","x = 3"],3],["Solve for x: 2x + 3 = -9",["x = -12","x = -1/6","x = -5","x = -6"],3],["Solve for x: 2x - 3 = -9",["x = 3","x = -1/3","x = -3","x = -2"],2],["Solve for x: -2x + 3 = 9",["x = -3","x = -6","x = 6","x = -2"],0],["Solve for x: 3x + 2 = 7",["x = 3","x = 5/3","x = -3","x = -5/3"],1],["Solve for x: 3x - 2 = 7",["x = 3","x = -3","x = 3/2","x = -5/3"],0],["Solve for x: 3x + 2 = -7",["x = -6","x = 3","x = -1/3","x = -3"],3],["Solve for x: -3x + 2 = -7",["x = 3","x = 5/3","x = 2","x = -3"],0],["Solve for x: x/4 + 5 = 7",["x = -48","x = 4","x = 8","x = -8"],2],["Solve for x: x/4 - 5 = 7",["x = 1/48","x = 47","x = 48","x = 49"],2],["Solve for x: x/4 + 5 = -7",["x = -48","x = 8","x = -1/48","x = -49"],0],["Solve for x: x/4 - 5 = -7",["x = -9","x = -8","x = -16","x = -7"],1],["Solve for x: -x/4 + 5 = 7",["x = -16","x = -48","x = -9","x = -8"],3],["Solve for x: (2/3)x - 2 = 4",["x = 10","x = 8","x = 3","x = 9"],3],["Solve for x: (2/3)x + 2 = -4",["x = -10","x = -9","x = -1/9","x = 9"],1],["Solve for x: (2/3)x - 2 = -4",["x = -3/2","x = -3","x = -4","x = 9"],1],["Solve for x: -(2/3)x + 2 = 4",["x = -3","x = -2","x = 3","x = -6"],0],["Solve for x: (2/3)x + 1/2 = 1",["x = 7/4","x = -1/4","x = 3/4","x = 3/2"],2],["Solve for x: (2/3)x - 1/2 = 1",["x = 5/4","x = 13/4","x = 9/8","x = 9/4"],3],["Solve for x: (2/3)x - 1/2 = -1",["x = -7/4","x = -3/4","x = -4/3","x = 3/4"],1],["Solve for x: -(2/3)x + 1/2 = 1",["x = -7/4","x = 1/4","x = -3/4","x = 3/4"],2],["Solve for x: -(2/3)x - 1/2 = 1",["x = -9/4","x = 9/4","x = -3/4","x = -4/9"],0],["Solve for x: -(2/3)x + 1/2 = -1",["x = 9/4","x = 4/9","x = 9/8","x = -9/4"],0],["Solve for x: -(2/3)x - 1/2 = -1",["x = 3/4","x = 7/4","x = -3/4","x = 3/8"],0],["Solve for x: 1 + (3/2)x = 2/3",["x = -1/9","x = -9/2","x = -2/9","x = -4/9"],2],["Solve for x: 5x - 1 = 2x - 7",["x = -1","x = -2","x = -4","x = -3"],1],["Solve for x: 4x - 1 = 2x + 7",["x = 5","x = 8","x = 2","x = 4"],3],["Solve for x: 4x + 1 = 2x - 7",["x = -1/4","x = 3","x = -5","x = -4"],3],["Solve for x: -5x + 1 = 3x - 7",["x = 2","x = 1","x = -1","x = 3/4"],1],["Solve for x: -4x + 1 = 2x + 7",["x = -1","x = -2","x = 4/3","x = 1"],0],["Solve for x: -4x - 1 = 2x - 7",["x = -4/3","x = -1","x = 1","x = 2"],2],["Solve for x: -4x - 1 = -2x + 7",["x = -4","x = -3","x = -2","x = -8"],0],["Solve for x: -4x - 1 = -2x - 7",["x = -4","x = 3","x = 4","x = 2"],1],["Solve for x: -5x + 1 = -2x + 7",["x = -8/3","x = -4","x = -2","x = -3"],2],["Solve for x: -4x + 1 = -2x - 7",["x = 2","x = -3","x = 3","x = 4"],3],["Solve for x: 3x + 8 = 5x + 2",["x = 5","x = -3","x = 1/3","x = 3"],3],["Solve for x: 3x - 8 = 5x - 2",["x = -2","x = 5","x = -3","x = -3/2"],2],["Solve for x: 3x + 8 = 5x - 2",["x = 1/5","x = 5","x = 3","x = 4"],1],["Solve for x: 2x + 8 = -7x - 1",["x = -2","x = 0","x = -1","x = 7/9"],2],["Solve for x: 2x + 8 = -x + 2",["x = -1","x = -2","x = -4","x = -10/3"],1],["Solve for x: -2x + 8 = 7x + 2",["x = 10/9","x = 2/3","x = -1/3","x = -10/9"],1],["Solve for x: -2x + 8 = 7x - 2",["x = 19/9","x = 10/9","x = 20/9","x = 1/9"],1],["Solve for x: -2x - 8 = 7x + 2",["x = -1/9","x = -10/9","x = 2/3","x = -20/9"],1],["Solve for x: -2x - 8 = 7x - 2",["x = -2/3","x = -4/3","x = 1/3","x = -1/3"],0],["Solve for x: -2x - 8 = -7x - 2",["x = 12/5","x = 6/5","x = 2","x = 3/5"],1],["Solve for x: 2x - 5 = 3x + 2",["x = -7/2","x = -3","x = -6","x = -7"],3],["Solve for x: 2x + 7 = -3x + 2",["x = -9/5","x = 1","x = -1","x = 9/5"],2],["Solve for x: 5x + 14 = -3x + 2",["x = -5/2","x = -3/2","x = -1/2","x = 3/2"],1],["Solve for x: 3x + 2 = -2x - 8",["x = -2","x = -1","x = -3","x = 2"],0],["Solve for x: 2x + 1 = 3x - 5",["x = 4","x = 6","x = -4","x = 5"],1],["Solve for x: 2x - 5 = 6x - 5",["x = 0","x = 5/2","x = 1","x = -5/2"],0],["Solve for x: -8x + 5 = -2x + 23",["x = -14/3","x = 14/3","x = 3","x = -3"],3],["Solve for x: -2x - 5 = 3x - 5",["x = -2","x = 1","x = 0","x = -1"],2],["Solve for x: -3x - 3 = x - 7",["x = 2","x = 1","x = 0","x = -5/2"],1],["Solve for x: -7x - 6 = -x - 4",["x = -1/3","x = -1/6","x = 1/3","x = 2/3"],0],["Solve for x: -7x + 6 = -x + 4",["x = 1/3","x = 5/3","x = 3","x = 4/3"],0],["Solve for x: -5x + 7 = 3x + 3",["x = -1/2","x = 5/4","x = 1","x = 1/2"],3],["Solve for x: 9x - 43 = -30x - 4",["x = -1","x = 0","x = 1","x = -47/39"],2],["Solve for x: 5x + 4 = 3x + 8",["x = 1","x = -6","x = 2","x = 3"],2],["Solve for x: 4x + 7 = 2x + 11",["x = 1/2","x = 1","x = 4","x = 2"],3],["Solve for x: 6x + 2 = 3x - 4",["x = -4","x = -3","x = -2","x = -1"],2],["Solve for x: -5x + 9 = -8x + 3",["x = -1","x = -2","x = 2","x = -4"],1],["Solve for x: 7x - 6 = -5x + 3",["x = 3/4","x = 4/3","x = -3/4","x = 1/4"],0],["Solve for x: 5x + 10 = 25",["x = 1/3","x = 6","x = -3","x = 3"],3],["Solve for x: -x - 7 = 3x - 7",["x = -7/2","x = 1","x = 0","x = 7/2"],2],["Solve for x: 3x - 27 = 15",["x = 14","x = 28","x = 13","x = -14"],0],["Solve for x: 3 - 7x = 31",["x = -1/4","x = 4","x = -4","x = 34/7"],2],["Solve for x: 6x + 9 = 9 - 3x",["x = -2","x = 1","x = 0","x = 2"],2],["Solve for x: 4x + 34 = 8 - 9x",["x = -4","x = 2","x = -1","x = -2"],3],["Solve for x: 2x - 18 = -9 - x",["x = 4","x = 1/3","x = -3","x = 3"],3],["Solve for x: 8 - 9x = 7x - 4",["x = 3/4","x = -3/4","x = 3/8","x = -1/4"],0],["Solve for x: -12x - 13 = 4x + 3",["x = -5/8","x = 1","x = -2","x = -1"],3],["Solve for x: 8x - 5 = -1",["x = 3/2","x = 1/2","x = 3/4","x = -1/2"],1],["Solve for x: 3x + 1 = 4",["x = 1","x = 2","x = -1","x = 1/2"],0],["Solve for x: -6x - 8 = -4",["x = 2/3","x = -3/2","x = 2","x = -2/3"],3],["Solve for x: 12 = 3 - x",["x = -1/9","x = 15","x = -9/2","x = -9"],3],["Solve for x: 2x - 4 = 3x",["x = -4","x = 4","x = -5","x = -8"],0],["Solve for x: 5x - 8 = x - 4",["x = 2","x = -1","x = 3","x = 1"],3],["Solve for x: 3x + 6 = 7x + 10",["x = -1/2","x = 1","x = -2","x = -1"],3],["Solve for x: 3x + 6 = 7x - 10",["x = 8","x = 4","x = 1/4","x = 1"],1],["Solve for x: 3x - 6 = 7x - 10",["x = 1","x = 1/2","x = -1","x = -4"],0],["Solve for x: 3x - 6 = 7x + 10",["x = -1","x = 4","x = -4","x = 1"],2],["Solve for x: 6 + 3x = 10 - 7x",["x = 5/2","x = 2/5","x = -8/5","x = 4/5"],1],["Solve for x: 6 - 3x = 10 - 7x",["x = 1/2","x = 2","x = -1","x = 1"],3],["Solve for x: -6 + 3x = 10 + 4x",["x = -8","x = -32","x = -16","x = -1/16"],2],["Solve for x: 3x + 12 - 5x = 0",["x = 5","x = 7","x = -6","x = 6"],3],["Solve for x: 3x + 7x - 5 = 0",["x = -1/2","x = 1/2","x = 2","x = 1"],1],["Solve for x: 5x + 9 + 7x = 0",["x = -3/2","x = -7/4","x = -3/8","x = -3/4"],3],["Solve for x: 5x + 3 - 2x = 0",["x = -2","x = -1/2","x = -1","x = 0"],2],["Solve for x: 5 - 3x + 7x + 3 = 0",["x = 1/2","x = -2","x = -1/2","x = -1"],1],["Solve for x: 5 - 3x - 7x + 3 = 0",["x = -1/5","x = 2/5","x = 4/5","x = -4/5"],2],["Solve for x: 5 + 3x - 7x - 3 = 0",["x = 1/4","x = 1/2","x = -1/2","x = 3/2"],1],["Solve for x: -3x + 8 - 2x = 6x - 3",["x = 2","x = 1","x = -1","x = 1/2"],1],["Solve for x: -3x + 8 + 2x = -6x + 3",["x = -1","x = -11/5","x = 11/5","x = -2"],0],["Solve for x: -3x - 8 + 2x = 9x - 3",["x = 11/10","x = -1/4","x = 1/2","x = -1/2"],3],["Solve for x: 3x + 8 - 2x = -9x + 3",["x = -1/4","x = -1/2","x = 11/10","x = -2"],1],["Solve for x: 2x - 7x + 7 = -6x - 9",["x = -2","x = -16","x = 2","x = -8"],1],["Solve for x: -2x + 7x + 7 = 6x - 9",["x = 32","x = 16","x = -2","x = 8"],1],["Solve for x: 2x - 7x - 7 = -6x + 9",["x = 15","x = 8","x = 16","x = -16"],2]],
+        a:[["Solve for x: x + 5 = 3",["x = -2","x = 2","x = -3","x = -1/2"],0],["Solve for x: x - 3 = -5",["x = -1","x = 8","x = -2","x = 2"],2],["Solve for x: x - 22 = 35",["x = 57","x = 58","x = 1/57","x = -57"],0],["Solve for x: 2 × x = -6",["x = -1/3","x = -4","x = 3","x = -3"],3],["Solve for x: -3 = -6x",["x = 3/2","x = 1/2","x = -1/2","x = 1/4"],1],["Solve for x: (1/5)x = -2",["x = -9","x = -11","x = -20","x = -10"],3],["Solve for x: 5x = -1/2",["x = -11/10","x = -1/5","x = -1/10","x = -1/20"],2],["Solve for x: -(2/3)x = -6",["x = 18","x = 8","x = 9","x = -9"],2],["Solve for x: 2x - 3 = 9",["x = 7","x = 6","x = 3","x = -6"],1],["Solve for x: 3x - 2 = -7",["x = 5/3","x = -3","x = -5/3","x = -8/3"],2],["Solve for x: (2/3)x + 2 = 4",["x = -9","x = 3","x = 2","x = 4"],1],["Solve for x: (2/3)x + 1/2 = -1",["x = 3/4","x = 9/4","x = -9/4","x = -9/8"],2],["Solve for x: 1 - (3/2)x = 2/3",["x = -7/9","x = 2/9","x = 9/2","x = -2/9"],1],["Solve for x: -5x - 1 = 3x + 7",["x = -2","x = -1/2","x = 1","x = -1"],3],["Solve for x: 3x - 8 = 5x + 2",["x = -1/5","x = -6","x = -5","x = -3"],2],["Solve for x: -2x + 8 = -7x - 2",["x = -3","x = -6/5","x = 6/5","x = -2"],3],["Solve for x: 3x - 8 = -7x - 3",["x = 1","x = -1/2","x = 1/2","x = 11/10"],2],["Solve for x: -3x + 9 = 5x - 7",["x = -2","x = 2","x = 4","x = 1"],1],["Solve for x: -3x + 6 = -5x - 2",["x = -1/4","x = -3","x = -4","x = -2"],2],["Solve for x: -16x + 41 = -7",["x = 6","x = 3","x = 4","x = 2"],1],["Solve for x: 2x - 3 = x",["x = 6","x = 3","x = -3","x = 1/3"],1],["Solve for x: -40x + 120 = -15x + 20",["x = 2","x = 8","x = 4","x = -4"],2],["Solve for x: 6 - 3x = -10 - 7x",["x = -5","x = -1","x = -4","x = -2"],2],["Solve for x: 5 - 3x + 7x - 3 = 0",["x = -2","x = -1/2","x = -3/2","x = 1/2"],1],["Solve for x: 2x + 7x - 7 = 6x - 9",["x = 2/3","x = 1/3","x = -5/3","x = -2/3"],3]]}
     ]},
     algebra2: { name:"Algebra 2", topics: [
       { t:"Factoring Quadratics & Polynomial Expressions (Kumon I)", o:"Factor quadratic expressions and simplify polynomial expressions, including recognizing patterns like difference of squares.",
@@ -1214,6 +1229,7 @@ function subjectProgressPct(subj){
   let total=0, mastered=0;
   Object.keys(CURRICULUM[subj].areas).forEach(function(area){
     getTopics(subj,area).forEach(function(t,idx){
+      if(t.hidden) return;
       total++; if(getProgress(topicKey(subj,area,idx)).status==="mastered") mastered++;
     });
   });
@@ -1327,10 +1343,17 @@ function saveDraft(){
   const quiz = state.quiz; if(!quiz) return;
   const key = topicKey(state.subj,state.area,state.idx);
   const prog = Object.assign(defaultProgress(), getProgress(key));
-  prog.draft = { src:quiz.src, layout:quiz.layout, subset:quiz.subset, idxMap:quiz.idxMap, answers:quiz.answers.slice(), qi:quiz.qi, elapsed:quizElapsed(quiz) };
+  prog.draft = { src:quiz.src, layout:quiz.layout, subset:quiz.subset, set:quiz.set||null, idxMap:quiz.idxMap, answers:quiz.answers.slice(), qi:quiz.qi, elapsed:quizElapsed(quiz) };
   progressData[key] = prog;
   saveLocal();
 }
+/* topic.setSize splits a long practice bank into sets (Set 1 = Q1-25, ...); scores are still logged as Practice */
+function practiceSets(topic){
+  const n = topic.setSize ? topic.p.length : 0, out = [];
+  for(let s=0; s<n; s+=topic.setSize) out.push({from:s, to:Math.min(n, s+topic.setSize)});
+  return out;
+}
+function setLabel(set){ return "Set "+set.no+" (Q"+(set.from+1)+"\u2013"+set.to+")"; }
 function startQuiz(subj,area,idx,mode,opts){
   opts = opts||{};
   const topic = getTopics(subj,area)[idx];
@@ -1339,22 +1362,28 @@ function startQuiz(subj,area,idx,mode,opts){
   let q = null;
   const d = prog.draft;
   if(opts.resume && d && d.idxMap.every(function(i){ return i < bank(d.src).length; })){
-    q = { src:d.src, layout:d.layout, subset:d.subset, idxMap:d.idxMap.slice(), answers:d.answers.slice(), qi:d.qi||0, elapsed:d.elapsed||0 };
+    q = { src:d.src, layout:d.layout, subset:d.subset, set:d.set||null, idxMap:d.idxMap.slice(), answers:d.answers.slice(), qi:d.qi||0, elapsed:d.elapsed||0 };
   } else {
     const all = bank(mode);
     let idxMap = all.map(function(_,i){ return i; });
-    let subset = false;
-    if(opts.missedOnly){
+    let subset = false, set = null;
+    const sets = mode==="practice" ? practiceSets(topic) : [];
+    if(opts.only && opts.only.length){
+      idxMap = opts.only.filter(function(i){ return i < all.length; }); subset = true;
+    } else if(opts.set && sets[opts.set-1]){
+      set = Object.assign({no:opts.set}, sets[opts.set-1]);
+      idxMap = idxMap.slice(set.from, set.to);
+    } else if(opts.missedOnly){
       const m = ((prog.missed||{})[mode]||[]).filter(function(i){ return i < all.length; });
       if(m.length){ idxMap = m; subset = true; }
     }
-    q = { src:mode, layout:opts.layout||"page", subset:subset, idxMap:idxMap, answers:new Array(idxMap.length).fill(null), qi:0, elapsed:0 };
+    q = { src:mode, layout:opts.layout||"page", subset:subset, set:set, idxMap:idxMap, answers:new Array(idxMap.length).fill(null), qi:0, elapsed:0 };
   }
   q.mode = q.subset ? "practice" : q.src;
   q.questions = q.idxMap.map(function(i){ return bank(q.src)[i]; });
   q.picked = q.layout==="step" ? q.answers[q.qi] : null;
   q.startTime = Date.now();
-  state = { screen:"quiz", subj:subj, area:area, idx:idx, quiz:q };
+  state = { screen:"quiz", subj:subj, area:area, idx:idx, own:!!(state && state.own && state.idx===idx), quiz:q };
   render();
 }
 function discardDraft(subj,area,idx){
@@ -1402,9 +1431,11 @@ function finishQuiz(){
   const newStatus = quiz.mode==="assessment" ? (pct>=PASS_PCT ? "mastered" : (prog.status==="mastered"?"mastered":"available")) : prog.status;
   const bestPct = quiz.mode==="assessment" ? Math.max(prog.bestPct||0, pct) : prog.bestPct;
   const missed = Object.assign({}, prog.missed||{});
-  if(missedIdx.length) missed[quiz.src] = missedIdx; else delete missed[quiz.src];
-  const notes = (quiz.subset ? "Retry of missed questions. " : "") + (missedNums.length ? "Missed: "+missedNums.join(", ") : "");
-  state.screen="results"; state.result = {correct:correct,total:quiz.questions.length,pct:pct,mode:quiz.mode,src:quiz.src,layout:quiz.layout,subset:quiz.subset,questions:quiz.questions,idxMap:quiz.idxMap,missedNums:missedNums,notes:notes,answers:quiz.answers.slice(),passed:pct>=PASS_PCT,durationSec:durationSec};
+  const covered = {}; quiz.idxMap.forEach(function(i){ covered[i]=true; });
+  const merged = ((missed[quiz.src])||[]).filter(function(i){ return !covered[i]; }).concat(missedIdx).sort(function(a,b){ return a-b; });
+  if(merged.length) missed[quiz.src] = merged; else delete missed[quiz.src];
+  const notes = (quiz.subset ? "Retry of missed questions. " : "") + (quiz.set ? setLabel(quiz.set)+". " : "") + (missedNums.length ? "Missed: "+missedNums.join(", ") : "");
+  state.screen="results"; state.result = {correct:correct,total:quiz.questions.length,pct:pct,mode:quiz.mode,src:quiz.src,layout:quiz.layout,subset:quiz.subset,set:quiz.set||null,questions:quiz.questions,idxMap:quiz.idxMap,missedNums:missedNums,notes:notes,answers:quiz.answers.slice(),passed:pct>=PASS_PCT,durationSec:durationSec};
 
   // Auto-save every attempt to the Progress Sheet -- no manual click required, so
   // results can't be selectively skipped (previously only "Save My Results" clicks
@@ -1636,18 +1667,61 @@ function subjectHtml(){
     return '<button class="area-tab '+(a===area?"active":"")+'" data-act="open-area" data-subj="'+subj+'" data-area="'+a+'">'+esc(cur.areas[a].name)+'</button>';
   }).join("");
 
-  let nodes = topics.map(function(t,i){
-    const key = topicKey(subj,area,i);
-    const prog = getProgress(key);
+  /* Topics with a `parent` are extra practice sets (Kumon, long division, ...) nested under a main topic. */
+  const kids = {}, mains = [];
+  topics.forEach(function(t,i){ if(t.hidden) return; if(t.parent!=null) (kids[t.parent]=kids[t.parent]||[]).push(i); else mains.push(i); });
+  // nested sets follow the Kumon worksheet order (G51, G56, G61, ...); sets without a G number keep their list order
+  const gNum = function(i){ const m=/\b[GHIJ](\d+)/.exec(topics[i].t); return m ? Number(m[1]) : 1e9; };
+  Object.keys(kids).forEach(function(p){ kids[p].sort(function(a,b){ return (gNum(a)-gNum(b)) || (a-b); }); });
+  const selIdx = (state.area===area) ? state.idx : null;
+  const selParent = (selIdx!=null && topics[selIdx] && topics[selIdx].parent!=null) ? topics[selIdx].parent : null;
+  function trailNodeHtml(i, dotLabel, isSub, extra){
+    const t = topics[i];
+    const prog = getProgress(topicKey(subj,area,i));
     const unlocked = isUnlocked(subj,area,i);
-    const selected = state.idx===i && state.area===area;
-    let statusCls = prog.status==="mastered" ? "mastered" : (prog.status==="pending_review" ? "pending" : "");
-    let dot = prog.status==="mastered" ? "★" : (prog.status==="pending_review" ? "…" : (unlocked ? (i+1) : "🔒"));
-    return '<div style="position:relative">'
-      + (i<topics.length-1 ? '<div class="connector"></div>' : '')
-      + '<button class="node '+statusCls+' '+(selected?"selected":"")+' '+(unlocked?"":"locked")+'" '
+    const statusCls = prog.status==="mastered" ? "mastered" : (prog.status==="pending_review" ? "pending" : "");
+    const dot = prog.status==="mastered" ? "\u2605" : (prog.status==="pending_review" ? "\u2026" : (unlocked ? dotLabel : "\uD83D\uDD12"));
+    const state1 = prog.status==="mastered" ? "Mastered \u00b7 "+fmtPct(prog.bestPct) : prog.status==="pending_review" ? "Awaiting review" : unlocked ? "Ready" : "Locked";
+    return '<button class="node '+statusCls+' '+(selIdx===i?"selected":"")+' '+(unlocked?"":"locked")+' '+(isSub?"node-sub":"")+'" '
       + (unlocked ? 'data-act="open-topic" data-subj="'+subj+'" data-area="'+area+'" data-idx="'+i+'"' : 'disabled')
-      + '><div class="dot">'+dot+'</div><div class="info"><b>'+esc(t.t)+'</b><small>'+(prog.status==="mastered"?"Mastered · "+fmtPct(prog.bestPct):prog.status==="pending_review"?"Awaiting review":unlocked?"Ready":"Locked")+'</small></div></button>'
+      + '><div class="dot">'+dot+'</div><div class="info"><b>'+esc(t.t)+'</b><small>'+state1+(extra?" \u00b7 "+extra:"")+'</small></div></button>';
+  }
+  const grouped = isGroupedArea(subj,area);
+  function ownNodeHtml(i){
+    const prog = getProgress(topicKey(subj,area,i));
+    const unlocked = isUnlocked(subj,area,i);
+    const dot = prog.status==="mastered" ? "\u2605" : (unlocked ? "\u2022" : "\uD83D\uDD12");
+    const st = prog.status==="mastered" ? "Mastered \u00b7 "+fmtPct(prog.bestPct) : unlocked ? "Ready" : "Locked";
+    return '<button class="node node-sub '+(prog.status==="mastered"?"mastered":"")+' '+(selIdx===i&&state.own?"selected":"")+'" '
+      + (unlocked ? 'data-act="open-topic" data-own="1" data-subj="'+subj+'" data-area="'+area+'" data-idx="'+i+'"' : 'disabled')
+      + '><div class="dot">'+dot+'</div><div class="info"><b>'+OWN_SET_LABEL+'</b><small>'+st+'</small></div></button>';
+  }
+  function mainNodeHtml(i, dotLabel, extra){
+    const t = topics[i];
+    return '<button class="node '+(selIdx===i&&!state.own?"selected":"")+'" data-act="open-topic" data-own="0" data-subj="'+subj+'" data-area="'+area+'" data-idx="'+i+'">'
+      + '<div class="dot">'+dotLabel+'</div><div class="info"><b>'+esc(t.t)+'</b><small>'+extra+'</small></div></button>';
+  }
+  let nodes = mains.map(function(i,n){
+    if(grouped){
+      const subs = kids[i] || [];
+      const open = (selIdx===i || selParent===i);
+      const items = (hasOwnQuestions(topics[i]) ? 1 : 0) + subs.length;
+      const done = (hasOwnQuestions(topics[i]) && getProgress(topicKey(subj,area,i)).status==="mastered" ? 1 : 0)
+        + subs.filter(function(k){ return getProgress(topicKey(subj,area,k)).status==="mastered"; }).length;
+      return '<div style="position:relative">'
+        + (n<mains.length-1 ? '<div class="connector"></div>' : '')
+        + mainNodeHtml(i, n+1, items+" practice set"+(items===1?"":"s")+" \u00b7 "+done+" mastered")
+        + (open ? '<div class="sub-trail">'+(hasOwnQuestions(topics[i]) ? ownNodeHtml(i) : "")+subs.map(function(k){ return trailNodeHtml(k, "\u2022", true, ""); }).join("")+'</div>' : '')
+        + '</div>';
+    }
+    const sub = kids[i] || [];
+    const open = sub.length && (selIdx===i || selParent===i);
+    const done = sub.filter(function(k){ return getProgress(topicKey(subj,area,k)).status==="mastered"; }).length;
+    const extra = sub.length ? (sub.length+" more practice set"+(sub.length===1?"":"s")+" ("+done+" mastered)") : "";
+    return '<div style="position:relative">'
+      + (n<mains.length-1 ? '<div class="connector"></div>' : '')
+      + trailNodeHtml(i, n+1, false, open ? "" : extra)
+      + (open ? '<div class="sub-trail">'+sub.map(function(k){ return trailNodeHtml(k, "\u2022", true, ""); }).join("")+'</div>' : '')
       + '</div>';
   }).join("");
 
@@ -1655,22 +1729,57 @@ function subjectHtml(){
   if(state.idx!=null && state.area===area) panel = topicPanelHtml(subj,area,state.idx);
   else panel = '<div class="topic-panel"><p class="empty-note">Choose a topic on the left to see its objective and start practicing.</p></div>';
 
+  let testLinks = "";
+
   return '<div class="crumbs"><button data-act="home">Subjects</button> / '+esc(cur.name)+'</div>'
     + '<div class="subject-head"><h1 class="display">'+esc(cur.name)+'</h1></div>'
     + '<div class="area-tabs">'+tabs+'</div>'
     + '<div class="trail-layout" style="--accent:'+accent+'">'
-    + '<div class="trail">'+nodes+'</div>'
+    + '<div class="trail">'+testLinks+nodes+'</div>'
     + '<div>'+panel+'</div>'
     + '</div>';
 }
 
+
+/* Areas that nest practice sets under main topics (Pre-Algebra): a main topic's page is an overview,
+   and its own built-in questions are opened as a separate sub-item, like the Kumon sets. */
+const OWN_SET_LABEL = "Core practice & assessment";
+function isGroupedArea(subj,area){ return getTopics(subj,area).some(function(t){ return t.parent!=null; }); }
+function hasOwnQuestions(t){ return !!((t.p&&t.p.length)||(t.a&&t.a.length)); }
+function topicOverviewHtml(subj,area,idx){
+  const topics = getTopics(subj,area), topic = topics[idx];
+  const accent = subjectAccentVar(subj);
+  const gNum = function(i){ const m=/\b[GHIJ](\d+)/.exec(topics[i].t); return m ? Number(m[1]) : 1e9; };
+  const subs = [];
+  topics.forEach(function(t,i){ if(!t.hidden && t.parent===idx) subs.push(i); });
+  subs.sort(function(a,b){ return (gNum(a)-gNum(b)) || (a-b); });
+  const items = (hasOwnQuestions(topic) ? [{i:idx, own:true}] : []).concat(subs.map(function(i){ return {i:i, own:false}; }));
+  const done = items.filter(function(it){ return getProgress(topicKey(subj,area,it.i)).status==="mastered"; }).length;
+  let body = '<div class="topic-panel" style="--accent:'+accent+'">';
+  body += '<h2 class="display">'+esc(topic.t)+'</h2>';
+  body += '<div class="objective-box" style="--accent:'+accent+'"><b>Learning objective:</b> '+esc(topic.o)+'</div>';
+  body += '<p class="empty-note" style="margin:0 0 10px">'+items.length+' practice set'+(items.length===1?"":"s")+' \u00b7 '+done+' mastered. Each set has its own practice and assessment.</p>';
+  body += '<div class="set-list">'+items.map(function(it){
+    const t = topics[it.i], prog = getProgress(topicKey(subj,area,it.i));
+    const unlocked = isUnlocked(subj,area,it.i);
+    const st = prog.status==="mastered" ? "\u2605 Mastered \u00b7 "+fmtPct(prog.bestPct) : (prog.draft ? "In progress" : (prog.bestPct ? "Best "+fmtPct(prog.bestPct) : (unlocked ? "Not started" : "Locked")));
+    return '<button class="set-card '+(prog.status==="mastered"?"mastered":"")+'" '+(unlocked ? 'data-act="open-topic" data-own="'+(it.own?1:0)+'" data-subj="'+subj+'" data-area="'+area+'" data-idx="'+it.i+'"' : 'disabled')+'>'
+      + '<b>'+esc(it.own ? OWN_SET_LABEL : t.t)+'</b><small>'+t.p.length+' practice \u00b7 '+t.a.length+' assessment \u00b7 '+st+'</small></button>';
+  }).join("")+'</div>';
+  return body + '</div>';
+}
 function topicPanelHtml(subj,area,idx){
+  { const t0 = getTopics(subj,area)[idx];
+    if(t0.parent==null && t0.type!=="writing" && isGroupedArea(subj,area) && !state.own) return topicOverviewHtml(subj,area,idx); }
   const topic = getTopics(subj,area)[idx];
   const key = topicKey(subj,area,idx);
   const prog = getProgress(key);
   const accent = subjectAccentVar(subj);
   let body = '<div class="topic-panel" style="--accent:'+accent+'">';
-  body += '<h2 class="display">'+esc(topic.t)+'</h2>';
+  const ownView = topic.parent==null && !!state.own && isGroupedArea(subj,area);
+  const parentIdx = ownView ? idx : topic.parent;
+  if(parentIdx!=null) body += '<div class="empty-note" style="margin-bottom:6px">Part of: <button class="linkbtn" data-act="open-topic" data-own="0" data-subj="'+subj+'" data-area="'+area+'" data-idx="'+parentIdx+'">'+esc(getTopics(subj,area)[parentIdx].t)+'</button></div>';
+  body += '<h2 class="display">'+esc(ownView ? OWN_SET_LABEL : topic.t)+'</h2>';
   body += '<div class="objective-box" style="--accent:'+accent+'"><b>Learning objective:</b> '+esc(topic.o)+'</div>';
 
   if(topic.type==="writing"){
@@ -1699,7 +1808,7 @@ function topicPanelHtml(subj,area,idx){
   } else {
     if(prog.draft){
       const dr = prog.draft, done = dr.answers.filter(function(a){ return a!==null; }).length;
-      body += '<div class="resume-box"><b>In progress:</b> '+(dr.subset?"missed-question retry":(dr.src==="practice"?"Practice":"Assessment"))+' \u2014 '+done+' of '+dr.answers.length+' answered. '
+      body += '<div class="resume-box"><b>In progress:</b> '+(dr.subset?"missed-question retry":(dr.src==="practice"?"Practice"+(dr.set?" "+setLabel(dr.set):""):"Assessment"))+' \u2014 '+done+' of '+dr.answers.length+' answered. '
         + '<button class="btn btn-sm btn-primary" data-act="start-quiz" data-subj="'+subj+'" data-area="'+area+'" data-idx="'+idx+'" data-mode="'+dr.src+'" data-resume="1">Resume</button>'
         + '<button class="btn btn-sm btn-ghost" data-act="discard-draft" data-subj="'+subj+'" data-area="'+area+'" data-idx="'+idx+'">Discard</button></div>';
     }
@@ -1708,8 +1817,12 @@ function topicPanelHtml(subj,area,idx){
       if(ms && ms.length) body += '<div class="resume-box"><b>Missed last '+m+':</b> Q'+ms.map(function(n){ return n+1; }).join(", Q")
         + '<button class="btn btn-sm btn-primary" data-act="start-quiz" data-subj="'+subj+'" data-area="'+area+'" data-idx="'+idx+'" data-mode="'+m+'" data-missed="1" data-layout="page">Retry only these '+ms.length+'</button></div>';
     });
+    const psets = practiceSets(topic);
+    const practiceBtns = psets.length
+      ? '<div class="set-grid">'+psets.map(function(s,k){ return '<button class="btn btn-sm" data-act="start-quiz" data-subj="'+subj+'" data-area="'+area+'" data-idx="'+idx+'" data-mode="practice" data-set="'+(k+1)+'">'+setLabel(Object.assign({no:k+1},s))+'</button>'; }).join("")+'</div>'
+      : '<button class="btn" data-act="start-quiz" data-subj="'+subj+'" data-area="'+area+'" data-idx="'+idx+'" data-mode="practice">Start Practice ('+topic.p.length+' Qs)</button>';
     body += '<div class="mode-grid">'
-      + '<div class="mode-card"><h3>Practice</h3><p>Untimed, retry anytime. Every question on one page; check your answers at the end.</p><button class="btn" data-act="start-quiz" data-subj="'+subj+'" data-area="'+area+'" data-idx="'+idx+'" data-mode="practice">Start Practice ('+topic.p.length+' Qs)</button> <button class="btn btn-sm btn-ghost" data-act="start-quiz" data-subj="'+subj+'" data-area="'+area+'" data-idx="'+idx+'" data-mode="practice" data-layout="step">One question at a time</button></div>'
+      + '<div class="mode-card"><h3>Practice</h3><p>Untimed, retry anytime. Every question on one page; check your answers at the end.'+(psets.length?' '+topic.p.length+' questions in '+psets.length+' sets.':'')+'</p>'+practiceBtns+' <button class="btn btn-sm btn-ghost" data-act="start-quiz" data-subj="'+subj+'" data-area="'+area+'" data-idx="'+idx+'" data-mode="practice" data-layout="step">One question at a time</button></div>'
       + '<div class="mode-card"><h3>Assessment</h3><p>Score '+Math.round(PASS_PCT*100)+'%+ to master this topic and unlock the next.</p><button class="btn btn-primary" data-act="start-quiz" data-subj="'+subj+'" data-area="'+area+'" data-idx="'+idx+'" data-mode="assessment">Start Assessment ('+topic.a.length+' Qs)</button> <button class="btn btn-sm btn-ghost" data-act="start-quiz" data-subj="'+subj+'" data-area="'+area+'" data-idx="'+idx+'" data-mode="assessment" data-layout="step">One question at a time</button></div>'
       + '</div>';
     if(prog.bestPct) body += '<p class="pill '+(prog.status==="mastered"?"pill-good":"pill-muted")+'">Best assessment score: '+fmtPct(prog.bestPct)+(prog.status==="mastered"?" — Mastered":"")+'</p>';
@@ -1760,7 +1873,7 @@ function quizPageHtml(){
   const passage = quiz.src==="practice" ? topic.passageP : topic.passageA;
   const n = quiz.answers.filter(function(a){ return a!==null; }).length;
   let html = '<div style="--accent:'+accent+'">';
-  html += '<div class="quiz-head"><div><b>'+esc(topic.t)+'</b> <span class="pill pill-muted">'+(quiz.subset?"Missed questions":(quiz.src==="practice"?"Practice":"Assessment"))+'</span></div><div class="mono" id="pageCount" style="font-size:13px;color:var(--ink-soft)">'+n+' of '+quiz.questions.length+' answered</div></div>';
+  html += '<div class="quiz-head"><div><b>'+esc(topic.t)+'</b> <span class="pill pill-muted">'+(quiz.subset?"Missed questions":(quiz.src==="practice"?"Practice"+(quiz.set?" \u00b7 "+setLabel(quiz.set):""):"Assessment"))+'</span></div><div class="mono" id="pageCount" style="font-size:13px;color:var(--ink-soft)">'+n+' of '+quiz.questions.length+' answered</div></div>';
   if(passage) html += '<div class="passage-box"><h4>Passage</h4>'+esc(passage).replace(/\n/g,"<br><br>")+'</div>';
   html += quiz.questions.map(function(q,i){
     return '<div class="pq" data-qi="'+i+'"><div class="pq-text"><span class="pq-num mono">'+(quiz.idxMap[i]+1)+'.</span> '+esc(q[0])+'</div><div class="pq-choices">'
@@ -1782,13 +1895,17 @@ function resultsHtml(){
   const accent = subjectAccentVar(state.subj);
   const minutes = Math.round((r.durationSec||0)/60);
   let html = '<div style="--accent:'+accent+'">';
-  html += '<div class="result-banner '+(r.passed?"pass":"fail")+'"><div class="score mono">'+r.correct+'/'+r.total+'</div><div><b>'+(r.mode==="assessment"?(r.passed?"Topic mastered! 🎉 Next topic unlocked.":"Not quite — "+Math.round(PASS_PCT*100)+"% needed to master this topic."):(r.subset?"Missed-question retry done.":"Practice complete."))+'</b><br><span style="font-size:13px;color:var(--ink-soft)">'+fmtPct(r.pct)+' · '+fmtDur(r.durationSec)+'</span></div></div>';
+  html += '<div class="result-banner '+(r.passed?"pass":"fail")+'"><div class="score mono">'+r.correct+'/'+r.total+'</div><div><b>'+(r.mode==="assessment"?(r.passed?"Topic mastered! 🎉 Next topic unlocked.":"Not quite — "+Math.round(PASS_PCT*100)+"% needed to master this topic."):(r.subset?"Missed-question retry done.":(r.set?setLabel(r.set)+" complete.":"Practice complete.")))+'</b><br><span style="font-size:13px;color:var(--ink-soft)">'+fmtPct(r.pct)+' · '+fmtDur(r.durationSec)+'</span></div></div>';
   if(r.missedNums.length){
     html += '<div class="missed-box"><b>Missed ('+r.missedNums.length+'):</b> Q'+r.missedNums.join(", Q")
-      + '<div style="margin-top:8px"><button class="btn btn-primary btn-sm" data-act="start-quiz" data-subj="'+state.subj+'" data-area="'+state.area+'" data-idx="'+state.idx+'" data-mode="'+r.src+'" data-missed="1" data-layout="page">Retry only these '+r.missedNums.length+'</button></div>'
+      + '<div style="margin-top:8px"><button class="btn btn-primary btn-sm" data-act="start-quiz" data-subj="'+state.subj+'" data-area="'+state.area+'" data-idx="'+state.idx+'" data-mode="'+r.src+'" data-only="'+r.missedNums.map(function(n){ return n-1; }).join(",")+'" data-layout="page">Retry only these '+r.missedNums.length+'</button></div>'
       + '<div style="font-size:12px;color:var(--ink-soft);margin-top:6px">These are saved — you can come back to them later from the topic page.</div></div>';
   } else {
     html += '<div class="missed-box" style="border-color:var(--good)"><b>No missed questions — nothing left to redo.</b></div>';
+  }
+  if(r.set && practiceSets(topic)[r.set.no]){
+    const ns = Object.assign({no:r.set.no+1}, practiceSets(topic)[r.set.no]);
+    html += '<div style="margin:0 0 14px"><button class="btn btn-primary" data-act="start-quiz" data-subj="'+state.subj+'" data-area="'+state.area+'" data-idx="'+state.idx+'" data-mode="practice" data-set="'+ns.no+'">Next: '+setLabel(ns)+'</button></div>';
   }
   html += '<h3 style="margin-top:4px">Review answers</h3>';
   html += r.questions.map(function(q,i){
@@ -1902,8 +2019,8 @@ function bindClicks(root){
       if(act==="home") go("home");
       else if(act==="open-subject") go("subject",{subj:el.dataset.subj, area:null, idx:null});
       else if(act==="open-area") go("subject",{subj:el.dataset.subj, area:el.dataset.area, idx:null});
-      else if(act==="open-topic") go("topic",{subj:el.dataset.subj, area:el.dataset.area, idx:Number(el.dataset.idx)});
-      else if(act==="start-quiz") startQuiz(el.dataset.subj, el.dataset.area, Number(el.dataset.idx), el.dataset.mode, { layout:el.dataset.layout, missedOnly:el.dataset.missed==="1", resume:el.dataset.resume==="1" });
+      else if(act==="open-topic"){ const ti = Number(el.dataset.idx); go("topic",{subj:el.dataset.subj, area:el.dataset.area, idx:ti, own: el.dataset.own!=null ? el.dataset.own==="1" : (state.idx===ti && !!state.own)}); }
+      else if(act==="start-quiz") startQuiz(el.dataset.subj, el.dataset.area, Number(el.dataset.idx), el.dataset.mode, { layout:el.dataset.layout, missedOnly:el.dataset.missed==="1", resume:el.dataset.resume==="1", set:Number(el.dataset.set)||0, only:el.dataset.only?el.dataset.only.split(",").map(Number):null });
       else if(act==="discard-draft") discardDraft(el.dataset.subj, el.dataset.area, Number(el.dataset.idx));
       else if(act==="page-pick") pickOnPage(Number(el.dataset.qi), Number(el.dataset.ci));
       else if(act==="submit-page") submitPage();
