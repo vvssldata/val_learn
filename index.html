@@ -1124,6 +1124,22 @@ function mergeSheetSeed(){
   });
   if(changed) saveLocal();
 }
+/* A topic whose assessment questions were replaced carries aVer; saved missed-question lists and
+   unfinished drafts for the old assessment no longer point at the right questions, so drop them once. */
+function migrateAssessments(){
+  let changed = false;
+  Object.keys(CURRICULUM).forEach(function(s){ Object.keys(CURRICULUM[s].areas||{}).forEach(function(a){
+    (CURRICULUM[s].areas[a].topics||[]).forEach(function(t, i){
+      if(!t.aVer) return;
+      const p = progressData[topicKey(s, a, i)];
+      if(!p || (p.aVer||1) >= t.aVer) return;
+      if(p.missed) delete p.missed.assessment;
+      if(p.draft && p.draft.src === "assessment") delete p.draft;
+      p.aVer = t.aVer; changed = true;
+    });
+  }); });
+  if(changed) saveLocal();
+}
 function saveLocal(){
   try{ localStorage.setItem(LOCAL_KEY, JSON.stringify({progress:progressData, settings, tasks, activityLog})); }catch(e){}
 }
@@ -1132,6 +1148,7 @@ const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1DW9Y2Ch7PPSZMKlaW
 async function initStore(){
   loadLocal();
   mergeSheetSeed();
+  migrateAssessments();
   render();
   loadSheetTime();
 }
@@ -1425,6 +1442,7 @@ function saveDraft(){
 }
 /* topic.setSize splits a long practice bank into sets (Set 1 = Q1-25, ...); scores are still logged as Practice */
 function practiceSets(topic){
+  if(topic.sets) return topic.sets.map(function(r){ return {from:r[0], to:r[1]}; });
   const n = topic.setSize ? topic.p.length : 0, out = [];
   for(let s=0; s<n; s+=topic.setSize) out.push({from:s, to:Math.min(n, s+topic.setSize)});
   return out;
